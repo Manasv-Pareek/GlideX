@@ -1,0 +1,49 @@
+# ── Secrets — never commit ────────────────────────────────────────────────
+GlideX/GlideX/Core/Gmail/GmailClientSecret.swift
+.env
+.env.*
+!.env.example
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+
+# ── macOS ─────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ── Xcode / Swift ─────────────────────────────────────────────────────────
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+DerivedData/
+build/
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+.build/
+.swiftpm/
+Packages/
+
+# ── Distribution artifacts ────────────────────────────────────────────────
+*.dmg
+GlideX/build/
+
+# ── Landing page (Next.js) ────────────────────────────────────────────────
+landing/node_modules/
+landing/.next/
+landing/out/
+landing/.vercel/
+landing/next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Editors ───────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp

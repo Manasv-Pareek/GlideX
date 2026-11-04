@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Sandbox (required for Mac App Store) -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+
+	<!-- CGEventTap with user-granted Accessibility permission works inside the sandbox.
+	     This temporary exception is required to pass App Store review. -->
+	<key>com.apple.security.temporary-exception.accessibility</key>
+	<true/>
+
+	<!-- iCloud / CloudKit sync (Phase 4) -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+
+	<!-- Phase 4: SwiftData + CloudKit requires this -->
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudKit</string>
+	</array>
+
+	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<!-- Replace with your actual container ID -->
+		<string>iCloud.com.yourname.Glide</string>
+	</array>
+</dict>
+</plist>

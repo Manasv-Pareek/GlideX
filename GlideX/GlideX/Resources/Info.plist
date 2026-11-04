@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Runs as a background agent: no Dock icon, no app switcher entry -->
+	<key>LSUIElement</key>
+	<true/>
+
+	<!-- Required for CGEventTap — shown in System Settings > Privacy > Accessibility -->
+	<key>NSAccessibilityUsageDescription</key>
+	<string>Glide detects a two-finger left-edge swipe to open your task panel. No keystrokes or personal data are read.</string>
+
+	<!-- Required for EventKit full access on macOS 14+ (requestFullAccessToEvents) -->
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Glide shows your calendar events alongside tasks and can add tasks as calendar events so your schedule stays in sync.</string>
+
+	<!-- Legacy key — kept for any older EventKit code paths -->
+	<key>NSCalendarsUsageDescription</key>
+	<string>Glide shows your calendar events alongside tasks and can add tasks as calendar events so your schedule stays in sync.</string>
+
+	<!-- Required for EKReminder — requestFullAccessToReminders on macOS 14+ -->
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Glide can add tasks directly to Reminders.app so they appear across all your Apple devices.</string>
+
+	<!-- Required if using UserNotifications (Phase 7) -->
+	<key>NSUserNotificationUsageDescription</key>
+	<string>Glide sends reminders when tasks are due.</string>
+
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+
+	<!-- Bundle metadata — fill these in when creating the Xcode project -->
+	<key>CFBundleName</key>
+	<string>Glide</string>
+
+	<key>CFBundleDisplayName</key>
+	<string>Glide</string>
+
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+
+	<!-- Hides "Glide" from the menu bar app name (shows nothing — icon only) -->
+	<key>NSStatusItem</key>
+	<dict/>
+
+	<!-- Google OAuth callback — ASWebAuthenticationSession intercepts this scheme.
+	     The reverse-DNS form of the client ID is automatically accepted by Google
+	     for Desktop app credentials without explicit redirect URI registration. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>Google OAuth Callback</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.620675961035-1cidk6cu6eefkdf2b1ffea5dblug4mid</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

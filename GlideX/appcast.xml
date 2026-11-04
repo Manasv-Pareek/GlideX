@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Glide Sparkle Appcast
+  ─────────────────────
+  Host this file at the URL set in SUFeedURL (Info.plist).
+  Example: https://getglide.app/appcast.xml
+
+  Before publishing a new release:
+  1. Build and notarize the DMG (see DISTRIBUTION.md).
+  2. Run `generate_appcast` (bundled with Sparkle) over the DMG:
+       ./bin/generate_appcast /path/to/dmg/folder
+     It writes the <enclosure> sparkle:edSignature and length for you.
+  3. Copy the generated <item> block here.
+  4. Push to your hosting server / Vercel deployment.
+
+  Key fields per release item:
+    title           — shown in the "A new version is available" dialog
+    pubDate         — RSS date; Sparkle uses this for "Published" display
+    sparkle:version — CFBundleVersion (numeric build number, e.g. "42")
+    sparkle:shortVersionString — CFBundleShortVersionString (e.g. "1.2.0")
+    url             — direct download link for the DMG
+    sparkle:edSignature — EdDSA signature produced by generate_appcast
+    length          — byte size of the DMG
+-->
+<rss version="2.0"
+     xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Glide</title>
+    <link>https://getglide.app</link>
+    <description>Glide release notes and updates</description>
+    <language>en</language>
+
+    <!-- ── 1.0.0 — Initial release ─────────────────────────────────── -->
+    <item>
+      <title>Glide 1.0.0</title>
+      <link>https://getglide.app</link>
+      <sparkle:version>1</sparkle:version>
+      <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+      <pubDate>Tue, 16 Jun 2026 00:00:00 +0000</pubDate>
+      <sparkle:releaseNotesLink>https://getglide.app/release-notes/1.0.0</sparkle:releaseNotesLink>
+      <description><![CDATA[
+        <h2>Welcome to Glide 1.0</h2>
+        <ul>
+          <li>Left-edge trackpad gesture reveals your task panel instantly</li>
+          <li>Smart task groups: Pinned, Overdue, Today, Upcoming</li>
+          <li>Natural language quick-add bar</li>
+          <li>iCloud sync across all your Macs</li>
+          <li>Deadline notifications with "Mark Complete" and "Snooze" actions</li>
+          <li>Siri Shortcuts and Spotlight integration</li>
+          <li>Animated onboarding, dark/light/system appearance</li>
+        </ul>
+      ]]></description>
+      <enclosure
+        url="https://getglide.app/releases/Glide-1.0.0.dmg"
+        sparkle:version="1"
+        sparkle:shortVersionString="1.0.0"
+        sparkle:edSignature="REPLACE_WITH_SIGNATURE_FROM_generate_appcast"
+        length="0"
+        type="application/octet-stream"/>
+    </item>
+
+  </channel>
+</rss>
